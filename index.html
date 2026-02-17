@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI Health Assistant — Premium</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Login Page -->
+<div class="login-container" id="loginContainer">
+  <div class="login-box">
+    <h1><i class="fas fa-robot"></i> AI Health Assistant</h1>
+    <p>Premium Health Diagnosis & Prevention Platform</p>
+    <form class="login-form" id="loginForm">
+      <div class="form-group">
+        <input type="text" id="username" placeholder="Username or Email" required>
+        <i class="fas fa-user"></i>
+      </div>
+      <div class="form-group">
+        <input type="password" id="password" placeholder="Password" required>
+        <i class="fas fa-lock"></i>
+      </div>
+      <button type="submit" class="login-btn">Access Premium Features</button>
+    </form>
+    <div class="login-footer">
+      <p>Any username and password combination will work for demonstration</p>
+    </div>
+  </div>
+</div>
+
+<!-- Background bubbles -->
+<div class="bubble" style="width: 80px; height: 80px; top: 10%; left: 5%;"></div>
+<div class="bubble" style="width: 120px; height: 120px; bottom: 15%; right: 8%;"></div>
+<div class="bubble" style="width: 60px; height: 60px; top: 40%; right: 15%;"></div>
+<div class="bubble" style="width: 100px; height: 100px; bottom: 25%; left: 10%;"></div>
+
+<div class="container container-3d hidden" id="container3d">
+  <!-- LEFT: chat + input -->
+  <div class="left">
+    <div class="brand">
+      <h1><i class="fas fa-robot"></i> AI Health Assistant</h1>
+      <p>Describe your symptoms and I'll suggest likely conditions + prevention</p>
+    </div>
+
+    <select id="language" class="language-select" aria-label="Select language">
+      <option value="en">English</option>
+      <option value="bn">Bengali</option>
+      <option value="hi">Hindi</option>
+      <option value="mr">Marathi</option>
+      <option value="ta">Tamil</option>
+      <option value="te">Telugu</option>
+      <option value="or">Odia</option>
+    </select>
+
+    <div class="chat" id="chat">
+      <div class="message bot">
+        <div class="message-bubble bot">
+          <i class="fas fa-comment-medical"></i> Hi — I can suggest possible diseases based on symptoms and show prevention tips. Describe your symptoms now.
+        </div>
+      </div>
+    </div>
+
+    <div class="suggest" id="chips">
+      <div class="chip" data-s="headache"><i class="fas fa-head-side-brain"></i> Headache</div>
+      <div class="chip" data-s="fever and rash"><i class="fas fa-temperature-high"></i> Fever + Rash</div>
+      <div class="chip" data-s="cough and breathlessness"><i class="fas fa-lungs"></i> Cough + Breathless</div>
+      <div class="chip" data-s="itchy skin"><i class="fas fa-allergies"></i> Itchy Skin</div>
+      <div class="chip" data-s="chest pain"><i class="fas fa-heartbeat"></i> Chest Pain</div>
+      <div class="chip" data-s="fatigue"><i class="fas fa-tired"></i> Fatigue</div>
+      <div class="chip" data-s="joint pain"><i class="fas fa-bone"></i> Joint Pain</div>
+      <div class="chip" data-s="abdominal pain"><i class="fas fa-stomach"></i> Abdominal Pain</div>
+    </div>
+
+    <div class="input-area">
+      <input id="input" placeholder="Type symptoms (e.g., high fever, severe headache, joint pain)" aria-label="Enter symptoms" />
+      <button id="send" title="Send" aria-label="Send symptoms"><i class="fas fa-paper-plane"></i></button>
+      <button class="vacc-button" id="vaccBtn" title="Vaccination Chart"><i class="fas fa-syringe"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- Vaccination Chart Modal -->
+<div class="modal" id="vaccModal">
+  <div class="modal-content">
+    <h2>Vaccination Chart</h2>
+    <table class="vaccination-table">
+      <thead>
+        <tr>
+          <th>Vaccine</th>
+          <th>Age</th>
+          <th>Doses</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>BCG</td><td>Birth</td><td>1</td></tr>
+        <tr><td>Hepatitis B</td><td>Birth, 1-2 months</td><td>3</td></tr>
+        <tr><td>Polio</td><td>2 months, 4 months</td><td>4</td></tr>
+        <tr><td>COVID-19</td><td>12+ years</td><td>2+</td></tr>
+      </tbody>
+    </table>
+    <button onclick="document.getElementById('vaccModal').style.display='none'">Close</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
